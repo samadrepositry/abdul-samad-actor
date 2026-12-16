@@ -40,29 +40,38 @@ nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;g
 .nav-cta:hover{filter:brightness(1.1);transform:translateY(-1px)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;overflow:hidden}
-.hero-img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:68% 32%}
+/* Filled at every width: content is anchored to the top (never pushed to the
+   bottom of a tall screen), the hero height is capped in proportion to the
+   width, and the photo is scaled up and positioned from the face outward —
+   face beside the name, body filling the right side down to the strip. */
+.hero{--hero-h:min(94svh,max(600px,104vw));
+  --hero-img-h:max(calc(var(--hero-h)*1.45),134vw);
+  position:relative;min-height:640px;min-height:var(--hero-h);
+  display:flex;flex-direction:column;justify-content:flex-start;isolation:isolate;overflow:hidden;background:#101016}
+.hero-img{position:absolute;z-index:-2;max-width:none;width:auto;height:var(--hero-img-h);
+  top:calc(var(--hero-h)*.155 - var(--hero-img-h)*.375);
+  left:clamp(calc(100vw - var(--hero-img-h)*.75),calc(73vw - var(--hero-img-h)*.51),0px)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(90deg,rgba(5,5,9,.88) 0%,rgba(5,5,9,.55) 42%,rgba(5,5,9,.05) 72%),
-             linear-gradient(0deg,rgba(5,5,9,.96) 0%,transparent 42%),
-             linear-gradient(180deg,rgba(5,5,9,.55),transparent 26%)}
-.hero-inner{padding:120px var(--pad) 0;max-width:1500px;width:100%;margin:0 auto}
-.hero-kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--yellow)}
-.hero-kicker::before{content:"";width:38px;height:3px;background:var(--red)}
+  background:linear-gradient(90deg,rgba(5,5,9,.9) 0%,rgba(5,5,9,.58) 40%,rgba(5,5,9,.06) 70%),
+             linear-gradient(0deg,rgba(5,5,9,.94) 0%,transparent 38%),
+             linear-gradient(180deg,rgba(5,5,9,.6),transparent 24%)}
+.hero-inner{padding:clamp(82px,11svh,116px) var(--pad) 0;max-width:1500px;width:100%;margin:0 auto}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--yellow);text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.hero-kicker::before{content:"";width:38px;height:3px;background:var(--red);flex:none}
 h1{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;line-height:.88;letter-spacing:.01em;
-  font-size:clamp(76px,15.5vw,228px);margin:14px 0 6px;text-shadow:0 6px 40px rgba(0,0,0,.55)}
+  font-size:clamp(56px,min(17vw,19svh),168px);margin:14px 0 8px;text-shadow:0 6px 40px rgba(0,0,0,.55)}
 h1 .rind{color:transparent;-webkit-text-stroke:2.5px #fff}
-.hero-sub{font-size:clamp(17px,2.4vw,24px);font-weight:600;max-width:560px;color:#eef0f7}
+.hero-sub{font-size:clamp(16px,2.2vw,22px);font-weight:600;max-width:min(560px,60vw);color:#eef0f7;text-shadow:0 2px 16px rgba(0,0,0,.85)}
 .hero-sub em{font-style:normal;color:var(--yellow)}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0 44px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 36px}
 .btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:.03em;
   padding:16px 28px;border-radius:999px;transition:transform .15s,filter .15s;min-height:52px}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
 .btn-wa{background:var(--wa);color:#04150a}
 .btn-ghost{border:2px solid rgba(255,255,255,.55);color:#fff;background:rgba(0,0,0,.25)}
 .btn svg{width:20px;height:20px;flex:none}
-.hero-strip{border-top:1px solid var(--line);background:rgba(5,5,9,.55);backdrop-filter:blur(8px)}
-.hero-strip-in{max-width:1500px;margin:0 auto;padding:16px var(--pad);display:flex;flex-wrap:wrap;gap:10px 40px;
+.hero-strip{margin-top:auto;border-top:1px solid var(--line);background:rgba(5,5,9,.86);backdrop-filter:blur(8px)}
+.hero-strip-in{max-width:1500px;margin:0 auto;padding:15px var(--pad);display:flex;flex-wrap:wrap;gap:8px 36px;
   font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .hero-strip b{color:#fff}
 .dot-b{color:var(--blue)} .dot-r{color:var(--red)} .dot-y{color:var(--yellow)}
@@ -205,19 +214,24 @@ footer .fbrand{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:20px
   .contact-grid{grid-template-columns:repeat(2,1fr)}
   .sec-note{margin-left:0}
 }
-@media (max-width:720px){
+@media (max-width:900px){
+  /* Phone / small-tablet nav: brand + casting button only, no desktop links */
   .navlinks{display:none}
   nav{padding:12px 16px;gap:10px}
-  .brand{font-size:17px;letter-spacing:.08em}
+  .brand{font-size:19px;letter-spacing:.08em}
+  .nav-cta{font-size:12.5px;padding:10px 15px}
+  .hero-sub{max-width:min(520px,72vw)}
+}
+@media (max-width:720px){
+  .brand{font-size:17px}
   .nav-cta{font-size:12px;padding:10px 14px}
-  .hero-img{object-position:52% 18%;transform:translateY(-13%) scale(1.14);transform-origin:72% 30%}
-  .hero-kicker{font-size:11px;letter-spacing:.22em}
-  .hero-sub{max-width:310px;font-size:16px}
-  .hero::after{background:linear-gradient(0deg,rgba(5,5,9,.97) 4%,rgba(5,5,9,.45) 46%,rgba(5,5,9,.12) 72%),
-    linear-gradient(180deg,rgba(5,5,9,.6),transparent 30%)}
-  .hero-inner{padding-top:100px}
-  h1{font-size:clamp(58px,16.5vw,84px)}
-  .hero-ctas{gap:10px;margin-bottom:34px}
+  .hero-kicker{font-size:11px;letter-spacing:.2em}
+  .hero-sub{max-width:min(340px,84vw);font-size:16px}
+  .hero::after{background:linear-gradient(90deg,rgba(5,5,9,.82) 0%,rgba(5,5,9,.38) 55%,rgba(5,5,9,.08) 82%),
+    linear-gradient(0deg,rgba(5,5,9,.97) 2%,rgba(5,5,9,.4) 42%,transparent 68%),
+    linear-gradient(180deg,rgba(5,5,9,.62),transparent 26%)}
+  .hero-ctas{gap:10px;margin:22px 0 30px}
+  .hero-strip-in{font-size:12px;gap:7px 20px;padding:14px 16px}
   .hero-ctas .btn{justify-content:center;padding:14px 20px;font-size:14px;min-height:48px}
   .gallery{gap:9px}
   .s-tall,.s-std{grid-column:span 6}
