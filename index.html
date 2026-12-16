@@ -227,11 +227,11 @@ footer .fbrand{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:20px
   .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;gap:10px;
     padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     background:linear-gradient(0deg,rgba(5,5,9,.97) 70%,transparent)}
-  .mobile-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;
-    border-radius:999px;font-weight:800;font-size:15px}
+  .mobile-bar a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:9px;height:54px;
+    padding:0 18px;white-space:nowrap;border-radius:999px;font-weight:800;font-size:15px;line-height:1}
   .mobile-bar .mb-wa{background:var(--wa);color:#04150a}
   .mobile-bar .mb-call{border:2px solid rgba(255,255,255,.5);background:rgba(10,10,16,.85)}
-  .mobile-bar svg{width:20px;height:20px}
+  .mobile-bar svg{width:22px;height:22px;flex:none}
   .lb-btn{width:46px;height:46px}
   .lb-prev{left:8px}.lb-next{right:8px}
 }
@@ -441,7 +441,7 @@ footer .fbrand{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:20px
 <div class="mobile-bar">
   <a class="mb-wa" href="https://wa.me/923005236111?text=Assalamualaikum%2C%20I%20saw%20your%20acting%20portfolio.%20We%20would%20like%20to%20discuss%20a%20casting%20opportunity%20with%20you." target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
-    WhatsApp Casting
+    <span>WhatsApp</span>
   </a>
   <a class="mb-call" href="tel:+923005236111">Call</a>
 </div>
