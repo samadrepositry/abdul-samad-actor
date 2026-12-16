@@ -18,7 +18,10 @@
   --pad:clamp(20px,5vw,72px);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip}
+/* Page-by-page: each of the 6 sections fills the screen and snaps into
+   place one at a time. Tall sections (Looks, Training) are taller than
+   the screen, so they scroll through naturally between snap points. */
+html{scroll-behavior:smooth;overflow-x:clip;scroll-snap-type:y mandatory}
 body{background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -40,13 +43,14 @@ nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;g
 .nav-cta:hover{filter:brightness(1.1);transform:translateY(-1px)}
 
 /* ---------- hero ---------- */
-/* Filled at every width: content is anchored to the top (never pushed to the
-   bottom of a tall screen), the hero height is capped in proportion to the
-   width, and the photo is scaled up and positioned from the face outward —
-   face beside the name, body filling the right side down to the strip. */
-.hero{--hero-h:min(94svh,max(600px,104vw));
+/* Filled at every width and height: the hero is exactly one screen,
+   content anchored to the top, marquee + strip pinned to the bottom, and
+   the photo scaled up and positioned from the face outward — face beside
+   the name, body filling the right side all the way down. */
+.hero{--hero-h:100svh;
   --hero-img-h:max(calc(var(--hero-h)*1.45),134vw);
-  position:relative;min-height:640px;min-height:var(--hero-h);
+  position:relative;min-height:100vh;min-height:var(--hero-h);
+  scroll-snap-align:start;scroll-snap-stop:always;
   display:flex;flex-direction:column;justify-content:flex-start;isolation:isolate;overflow:hidden;background:#101016}
 .hero-img{position:absolute;z-index:-2;max-width:none;width:auto;height:var(--hero-img-h);
   top:calc(var(--hero-h)*.155 - var(--hero-img-h)*.375);
@@ -77,7 +81,8 @@ h1 .rind{color:transparent;-webkit-text-stroke:2.5px #fff}
 .dot-b{color:var(--blue)} .dot-r{color:var(--red)} .dot-y{color:var(--yellow)}
 
 /* ---------- marquee ---------- */
-.marquee{background:var(--yellow);color:#0a0a0a;overflow:hidden;padding:12px 0;transform:rotate(-1.1deg);margin:34px 0 6px}
+.marquee{background:var(--yellow);color:#0a0a0a;overflow:hidden;padding:12px 0;transform:rotate(-1.1deg);
+  margin:auto -2% 18px;width:104%;flex:none}
 .marquee-track{display:flex;gap:0;width:max-content;animation:slide 26s linear infinite;
   font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:30px;letter-spacing:.12em;white-space:nowrap}
 .marquee-track span{padding:0 18px}
@@ -85,7 +90,9 @@ h1 .rind{color:transparent;-webkit-text-stroke:2.5px #fff}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* ---------- sections ---------- */
-section{padding:clamp(64px,9vw,120px) var(--pad);max-width:1500px;margin:0 auto;scroll-margin-top:70px}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:0;
+  padding:clamp(84px,10svh,120px) var(--pad) clamp(64px,8svh,110px);max-width:1500px;margin:0 auto;width:100%}
 .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(30px,4vw,52px);flex-wrap:wrap}
 .sec-num{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:22px;color:var(--red);letter-spacing:.2em}
 h2{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-size:clamp(48px,7.5vw,96px);line-height:.95;letter-spacing:.02em}
@@ -93,7 +100,7 @@ h2 .outline{color:transparent;-webkit-text-stroke:2px #fff}
 .sec-note{color:var(--muted);max-width:520px;font-size:16px;margin-left:auto}
 
 /* about */
-.about-grid{display:grid;grid-template-columns:minmax(300px,5fr) 7fr;gap:clamp(28px,5vw,72px);align-items:start}
+.about-grid{display:grid;grid-template-columns:minmax(300px,5fr) 7fr;gap:clamp(28px,5vw,72px);align-items:center;flex:1;width:100%}
 .about-photo{position:relative}
 .about-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:6px}
 .about-photo::before{content:"";position:absolute;inset:-14px auto auto -14px;width:110px;height:110px;
@@ -158,8 +165,9 @@ h2 .outline{color:transparent;-webkit-text-stroke:2px #fff}
 .rc-yellow .rc-plain{background:linear-gradient(135deg,#a87c00,var(--yellow));color:#141000}
 
 /* skills */
-.lang-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
-.lang{border:1px solid var(--line);background:var(--bg2);border-radius:8px;padding:26px 22px}
+.lang-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px;min-height:30svh}
+.lang{border:1px solid var(--line);background:var(--bg2);border-radius:8px;padding:26px 22px;
+  display:flex;flex-direction:column;justify-content:center}
 .lang .native{font-size:15px;color:var(--faint);font-weight:600;min-height:24px}
 .lang h3{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-size:44px;line-height:1;letter-spacing:.04em;margin-top:4px}
 .lang:nth-child(1) h3{color:var(--yellow)} .lang:nth-child(2) h3{color:#7ea4ff}
@@ -171,16 +179,16 @@ h2 .outline{color:transparent;-webkit-text-stroke:2px #fff}
 
 /* contact */
 .contact{background:linear-gradient(160deg,#101527,#08080d 60%);border-top:1px solid var(--line);max-width:none}
-.contact-in{max-width:1500px;margin:0 auto}
+.contact-in{max-width:1500px;margin:0 auto;width:100%;flex:1;display:flex;flex-direction:column;justify-content:center}
 .contact h2{font-size:clamp(56px,10vw,140px)}
 .contact-lede{color:#dfe2ee;font-size:clamp(17px,2.2vw,21px);max-width:620px;margin:18px 0 36px}
 .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
-.contact-card{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:8px;padding:24px;display:block;transition:border-color .2s,transform .2s;min-height:44px}
+.contact-card{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:8px;padding:24px;display:flex;flex-direction:column;justify-content:center;transition:border-color .2s,transform .2s;min-height:150px}
 a.contact-card:hover{border-color:#fff;transform:translateY(-3px)}
 .contact-card small{display:block;font-size:11px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
 .contact-card span{font-size:clamp(16px,1.8vw,20px);font-weight:800;word-break:break-word}
 .contact-card .go{display:block;margin-top:12px;font-size:13px;font-weight:700;color:var(--yellow)}
-footer{padding:34px var(--pad) calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+footer{scroll-snap-align:end;padding:34px var(--pad) calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   display:flex;flex-wrap:wrap;gap:12px 34px;justify-content:space-between;
   border-top:1px solid var(--line);color:var(--faint);font-size:13px;font-weight:600;letter-spacing:.08em;max-width:1500px;margin:0 auto}
 footer .fbrand{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:20px;letter-spacing:.16em;color:#fff}
@@ -223,15 +231,12 @@ footer .fbrand{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:20px
   .hero-sub{max-width:min(520px,72vw)}
 }
 /* Portrait at ANY width (incl. ~980px desktop-site viewports on phones):
-   filled hero, top-anchored. Hero height is capped by width (92vw, max
-   980px) and never by the tall viewport, so no empty band can open up
-   above the name/face; the photo is scaled from the face outward so the
-   head sits beside the name in the upper hero, torso filling down to
-   the strip, with buttons + strip inside the first screen. */
+   the hero fills the whole first screen alone, top-anchored. The photo
+   is scaled from the face outward (face beside the name in the upper
+   hero, torso filling down to the marquee + strip at the bottom), so
+   no empty band opens up however tall the screen is. */
 @media (orientation:portrait){
-  .hero{--hero-h:min(94svh,max(600px,min(92vw,980px)));
-    --hero-img-h:max(calc(var(--hero-h)*1.45),134vw);
-    min-height:600px;min-height:var(--hero-h);justify-content:flex-start}
+  .hero{justify-content:flex-start}
   .hero-img{top:calc(var(--hero-h)*.14 - var(--hero-img-h)*.375);
     left:clamp(calc(100vw - var(--hero-img-h)*.75),calc(73vw - var(--hero-img-h)*.51),0px)}
   .hero-inner{padding-top:clamp(82px,10vw,116px)}
@@ -246,6 +251,13 @@ footer .fbrand{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:20px
   .nav-cta{margin-left:auto;font-size:clamp(12.5px,1.6vw,16px);padding:12px 22px}
 }
 @media (max-width:720px){
+  /* Keep each full-screen section's last line clear of the fixed
+     WhatsApp/Call bar pinned to the bottom. */
+  .hero{padding-bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  section{padding-top:78px;padding-bottom:118px}
+  .marquee{margin-bottom:12px;padding:9px 0}
+  .marquee-track{font-size:24px}
+  .contact-card{min-height:104px}
   .brand{font-size:17px}
   .nav-cta{font-size:12px;padding:10px 14px}
   .hero-kicker{font-size:11px;letter-spacing:.2em}
@@ -273,7 +285,7 @@ footer .fbrand{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:20px
   .lb-prev{left:8px}.lb-next{right:8px}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
+  html{scroll-behavior:auto;scroll-snap-type:none}
   .marquee-track{animation:none}
   .reveal{opacity:1;transform:none;transition:none}
   .shot img{transition:none}
@@ -308,6 +320,11 @@ footer .fbrand{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:20px
       <a class="btn btn-ghost" href="#looks">View Looks &darr;</a>
     </div>
   </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Police &amp; Action <i>&#9733;</i></span><span>Medical <i>&#9733;</i></span><span>Teacher <i>&#9733;</i></span><span>Theatre <i>&#9733;</i></span><span>Drama <i>&#9733;</i></span><span>Film <i>&#9733;</i></span><span>Web Series <i>&#9733;</i></span>
+    </div>
+  </div>
   <div class="hero-strip">
     <div class="hero-strip-in">
       <span><b>Age 30</b> &middot; Height <b>5&rsquo;6&Prime;</b></span>
@@ -317,12 +334,6 @@ footer .fbrand{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:20px
     </div>
   </div>
 </header>
-
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track" id="marqueeTrack">
-    <span>Police &amp; Action <i>&#9733;</i></span><span>Medical <i>&#9733;</i></span><span>Teacher <i>&#9733;</i></span><span>Theatre <i>&#9733;</i></span><span>Drama <i>&#9733;</i></span><span>Film <i>&#9733;</i></span><span>Web Series <i>&#9733;</i></span>
-  </div>
-</div>
 
 <section id="about">
   <div class="sec-head reveal">
@@ -569,12 +580,14 @@ footer .fbrand{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:20px
     lastFocus = document.activeElement;
     lb.classList.add("open");
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     show(i);
     document.getElementById("lbClose").focus();
   }
   function closeLb(){
     lb.classList.remove("open");
     document.body.style.overflow = "";
+    document.documentElement.style.overflow = "";
     if(lastFocus) lastFocus.focus();
   }
   document.getElementById("lbClose").addEventListener("click", closeLb);
