@@ -222,6 +222,29 @@ footer .fbrand{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:20px
   .nav-cta{font-size:12.5px;padding:10px 15px}
   .hero-sub{max-width:min(520px,72vw)}
 }
+/* Portrait at ANY width (incl. ~980px desktop-site viewports on phones):
+   filled hero, top-anchored. Hero height is capped by width (92vw, max
+   980px) and never by the tall viewport, so no empty band can open up
+   above the name/face; the photo is scaled from the face outward so the
+   head sits beside the name in the upper hero, torso filling down to
+   the strip, with buttons + strip inside the first screen. */
+@media (orientation:portrait){
+  .hero{--hero-h:min(94svh,max(600px,min(92vw,980px)));
+    --hero-img-h:max(calc(var(--hero-h)*1.45),134vw);
+    min-height:600px;min-height:var(--hero-h);justify-content:flex-start}
+  .hero-img{top:calc(var(--hero-h)*.14 - var(--hero-img-h)*.375);
+    left:clamp(calc(100vw - var(--hero-img-h)*.75),calc(73vw - var(--hero-img-h)*.51),0px)}
+  .hero-inner{padding-top:clamp(82px,10vw,116px)}
+  h1{font-size:clamp(56px,17vw,168px)}
+  .hero-sub{max-width:min(560px,62vw)}
+}
+@media (orientation:portrait) and (max-width:1200px){
+  /* No desktop nav links in portrait up to 1200px — brand + casting only */
+  .navlinks{display:none}
+  nav{padding:12px var(--pad);gap:10px}
+  .brand{font-size:clamp(17px,2.6vw,26px);letter-spacing:.1em}
+  .nav-cta{margin-left:auto;font-size:clamp(12.5px,1.6vw,16px);padding:12px 22px}
+}
 @media (max-width:720px){
   .brand{font-size:17px}
   .nav-cta{font-size:12px;padding:10px 14px}
