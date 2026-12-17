@@ -1,7 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://samadrepositry.github.io/abdul-samad-actor/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <image:image>
+      <image:loc>https://samadrepositry.github.io/abdul-samad-actor/images/abdul-samad-rind-police-commando.jpg</image:loc>
+      <image:title>Abdul Samad Rind Police Commando</image:title>
+      <image:caption>Abdul Samad Rind in his real police commando uniform holding a rifle</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://samadrepositry.github.io/abdul-samad-actor/images/abdul-samad-rind-police-commando-service.jpg</image:loc>
+      <image:title>Abdul Samad Rind Police Commando Days</image:title>
+      <image:caption>Abdul Samad Rind during his police commando service</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://samadrepositry.github.io/abdul-samad-actor/images/abdul-samad-rind-hospital-nurse.jpg</image:loc>
+      <image:title>Abdul Samad Rind Hospital Nurse</image:title>
+      <image:caption>Abdul Samad Rind in his real hospital nurse uniform with ID card</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://samadrepositry.github.io/abdul-samad-actor/images/abdul-samad-rind-hospital-nurse-uniform.jpg</image:loc>
+      <image:title>Abdul Samad Rind Hospital Nurse Uniform</image:title>
+      <image:caption>Abdul Samad Rind in his real hospital nurse uniform, full upper-body view</image:caption>
+    </image:image>
   </url>
 </urlset>
