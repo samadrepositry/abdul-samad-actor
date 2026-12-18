@@ -176,12 +176,19 @@ h1 .rind{color:transparent;-webkit-text-stroke:2.5px #fff}
 .hero-sub{font-size:clamp(16px,2.2vw,22px);font-weight:600;max-width:min(560px,60vw);color:#eef0f7;text-shadow:0 2px 16px rgba(0,0,0,.85)}
 .hero-sub em{font-style:normal;color:var(--yellow)}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 36px}
-.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:.03em;
-  padding:16px 28px;border-radius:999px;transition:transform .15s,filter .15s;min-height:52px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:.03em;
+  padding:16px 28px;border-radius:999px;transition:transform .15s,filter .15s;min-height:52px;
+  white-space:nowrap;line-height:1.1;max-width:100%}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
 .btn-wa{background:var(--wa);color:#04150a}
 .btn-ghost{border:2px solid rgba(255,255,255,.55);color:#fff;background:rgba(0,0,0,.25)}
-.btn svg{width:20px;height:20px;flex:none}
+.btn svg{width:21px;height:21px;flex:none;display:block}
+/* Casting Contact WhatsApp button: icon + number always on ONE line.
+   The font and side padding shrink with the phone width so
+   "WhatsApp — 0300 5236111" never wraps into a tall oval. */
+.btn-wa-contact{font-size:clamp(14px,4.4vw,17px);padding:16px clamp(20px,6vw,36px);gap:10px;min-height:56px}
+.btn-wa-contact svg{width:23px;height:23px}
+.btn-wa-contact span{white-space:nowrap}
 /* No auto margin here: the marquee's auto top margin absorbs all the
    free space, so the yellow strip and this strip stay grouped together
    pinned to the bottom of the hero. */
@@ -412,7 +419,8 @@ footer .fdesc{flex-basis:100%;max-width:860px;line-height:1.7;letter-spacing:.02
     padding:0 18px;white-space:nowrap;border-radius:999px;font-weight:800;font-size:15px;line-height:1}
   .mobile-bar .mb-wa{background:var(--wa);color:#04150a}
   .mobile-bar .mb-call{border:2px solid rgba(255,255,255,.5);background:rgba(10,10,16,.85)}
-  .mobile-bar svg{width:22px;height:22px;flex:none}
+  .mobile-bar svg{width:22px;height:22px;flex:none;display:block}
+  .mobile-bar .mb-wa span{white-space:nowrap;line-height:1}
   .lb-btn{width:46px;height:46px}
   .lb-prev{left:8px}.lb-next{right:8px}
 }
@@ -630,9 +638,9 @@ footer .fdesc{flex-basis:100%;max-width:860px;line-height:1.7;letter-spacing:.02
     </div>
     <p class="contact-lede reveal">Casting for a drama, film or web series? Message Abdul Samad Rind directly &mdash; he replies himself.</p>
     <div class="reveal">
-      <a class="btn btn-wa" style="font-size:17px;padding:19px 36px" href="https://wa.me/923005236111?text=Assalamualaikum%2C%20I%20saw%20your%20acting%20portfolio.%20We%20would%20like%20to%20discuss%20a%20casting%20opportunity%20with%20you." target="_blank" rel="noopener">
+      <a class="btn btn-wa btn-wa-contact" href="https://wa.me/923005236111?text=Assalamualaikum%2C%20I%20saw%20your%20acting%20portfolio.%20We%20would%20like%20to%20discuss%20a%20casting%20opportunity%20with%20you." target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
-        WhatsApp &mdash; 0300 5236111
+        <span>WhatsApp &mdash; 0300 5236111</span>
       </a>
     </div>
     <div class="contact-grid reveal">
